@@ -1,0 +1,158 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+
+  /* Portal theme */
+  --color-surface: #f3ebdd;
+  --color-surface-raised: rgb(255 255 255 / 0.8);
+  --color-surface-sunken: #ddd0b5;
+  --color-border: #c9b99e;
+  --color-border-strong: #b5a588;
+  --color-ink: #4a3728;
+  --color-ink-muted: #6b5644;
+  --color-ink-faint: #8f7d6a;
+  --color-button: #4a3728;
+  --color-button-hover: #3d2e21;
+  --color-button-text: var(--color-surface);
+  --color-accent: #8b6f47;
+  --color-accent-hover: #735a38;
+  --color-accent-soft: #e0d0b8;
+  --color-success: #059669;
+  --color-success-soft: #ecfdf5;
+
+  /* Border widths — 44% thinner than default (two 25% reductions) */
+  --default-border-width: 0.5625px;
+  --border-width-2: 1.125px;
+  --border-width-4: 2.25px;
+  --border-width-8: 4.5px;
+  --default-divide-width: 0.5625px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Buttons — border hidden at rest, revealed on hover */
+@layer components {
+  .btn-hover-border {
+    border: var(--default-border-width) solid transparent;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      color 0.2s ease,
+      opacity 0.2s ease;
+  }
+
+  .btn-hover-border:hover:not(:disabled) {
+    border-color: var(--color-border-strong);
+  }
+
+  .btn-hover-border-filled:hover:not(:disabled) {
+    border-color: color-mix(in oklab, var(--color-button-text) 65%, transparent);
+  }
+
+  /* Raised cards — contrast + soft shadow, no border */
+  .card {
+    background-color: var(--color-surface-raised);
+    box-shadow: 0 1px 4px rgb(74 55 40 / 0.06);
+  }
+
+  /* Nested blocks inside a card */
+  .card-nested {
+    background-color: var(--color-surface);
+    box-shadow: inset 0 1px 2px rgb(74 55 40 / 0.04);
+  }
+}
+
+/* Subtle grid texture */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(74 55 40 / 0.04) 0.5625px, transparent 0.5625px),
+    linear-gradient(to bottom, rgb(74 55 40 / 0.04) 0.5625px, transparent 0.5625px);
+  background-size: 48px 48px;
+}
+
+/* Upload zone */
+.upload-zone {
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.upload-zone.dragging {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  transform: scale(1.005);
+}
+
+/* Stagger animation */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease forwards;
+  opacity: 0;
+}
+
+.delay-1 { animation-delay: 0.05s; }
+.delay-2 { animation-delay: 0.1s; }
+.delay-3 { animation-delay: 0.15s; }
+.delay-4 { animation-delay: 0.2s; }
+.delay-5 { animation-delay: 0.25s; }
+.delay-6 { animation-delay: 0.3s; }
+
+/* Explorer — lock to viewport below header (h-14), no page scroll */
+.explorer-shell {
+  height: calc(100dvh - 3.5rem);
+  overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-faint);
+}
